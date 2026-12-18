@@ -1,0 +1,28 @@
+# Exclude all Cloud9 / GRID proprietary data & derived local extracts (NEVER commit!)
+*.zst
+*.jsonl
+*.jsonl.*
+grid-data/
+stl-hackathon-2026-grid-starter/
+derived_local/
+meta/
+val/
+lol/
+val-ability-supplements/
+series.csv
+games.csv
+players.csv
+rosters.csv
+teams.csv
+tournaments.csv
+characters.csv
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+*.log

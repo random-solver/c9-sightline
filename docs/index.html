@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C9 Sightline — VALORANT Utility Heatmap & Operator Profiler</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <header class="topbar">
+        <div>
+          <span class="tag" id="sourceTag">Synthetic Pro-Style Demo (Non-GRID)</span>
+          <h1>C9 Sightline — Tactical Scouting &amp; Operator Profiler</h1>
+          <p class="subtitle">
+            Priority Utility Heatmaps (Placeable &gt; Recon &gt; Smoke &gt; Stall), 0–40s Setup Tendencies, Self-Scout Alerts &amp; Hard-Number Anti-Strats
+          </p>
+        </div>
+        <label class="upload-btn">
+          Import Local GRID Aggregate JSON
+          <input type="file" id="gridFileInput" accept=".json" />
+        </label>
+      </header>
+
+      <section class="filters-bar card">
+        <div class="filter-field">
+          <label for="teamSelect">Team / Mode</label>
+          <select id="teamSelect"></select>
+        </div>
+        <div class="filter-field">
+          <label for="mapSelect">Map</label>
+          <select id="mapSelect"></select>
+        </div>
+        <div class="filter-field">
+          <label for="sideSelect">Side</label>
+          <select id="sideSelect">
+            <option value="ALL">All Sides</option>
+            <option value="Defense">Defense</option>
+            <option value="Attack">Attack</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="tierSelect">Utility Tier</label>
+          <select id="tierSelect">
+            <option value="ALL">All Tiers</option>
+            <option value="Placeable">Placeable (Cypher/KJ/Vyse)</option>
+            <option value="Recon">Recon</option>
+            <option value="Smoke">Smoke</option>
+            <option value="Stall">Stall</option>
+            <option value="Flash">Flash</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="windowSelect">Round Window</label>
+          <select id="windowSelect">
+            <option value="ALL">All Windows</option>
+            <option value="0-20s">0-20s (Early Setup / Peek)</option>
+            <option value="20-40s">20-40s (Mid-Round)</option>
+            <option value="40s+">40s+ (Late / Post-Plant)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="playerSelect">Player</label>
+          <select id="playerSelect">
+            <option value="ALL">All Players</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="kpi-grid">
+        <div class="card kpi">
+          <span class="kpi-label">Sample Scope</span>
+          <strong id="kpiRounds">--</strong>
+          <small id="kpiSubMap">Filtered utility &amp; Op events</small>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">0–20s Placeable Rate</span>
+          <strong id="kpiPlaceable">--</strong>
+          <small id="kpiPlaceableCI">95% Wilson CI</small>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">Operator Impact</span>
+          <strong id="kpiOpWin">--</strong>
+          <small id="kpiOpSub">Aggressive vs passive stance</small>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">Filtered Events</span>
+          <strong id="kpiEvents">--</strong>
+          <small id="kpiZoneTop">Top hot-zone</small>
+        </div>
+      </section>
+
+      <section class="main-grid">
+        <div class="card heatmap-card">
+          <div class="card-head">
+            <div>
+              <h3>2D Spatial Density &amp; Operator Angle Heatmap</h3>
+              <p class="subtitle">Normalized intensity gradient over tactical lanes (Site A / Mid / Site B or C).</p>
+            </div>
+            <div class="layer-tabs">
+              <button class="layer-btn active" data-layer="combined">Combined</button>
+              <button class="layer-btn" data-layer="utility">Utility Only</button>
+              <button class="layer-btn" data-layer="operator">Operator Angles</button>
+            </div>
+          </div>
+          <canvas id="heatmapCanvas" width="600" height="440"></canvas>
+          <div class="legend">
+            <span><i class="dot dot-util"></i> Utility Density Gradient</span>
+            <span><i class="dot dot-op-agg"></i> Aggressive 0–20s Op</span>
+            <span><i class="dot dot-op-pas"></i> Passive Pixel Op</span>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <h3>Hard-Evidence Anti-Strat &amp; Self-Scout Playbook</h3>
+            <div id="antiStratList" class="stack"></div>
+          </div>
+          <div class="card">
+            <h3>Player Utility &amp; Operator Breakdown</h3>
+            <div id="playerBreakdown" class="stack"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
